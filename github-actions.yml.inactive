@@ -1,0 +1,29 @@
+# Local review draft. Moving it into .github/workflows does not qualify it.
+name: Offline CRL checker qualification draft
+
+'on':
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  qualification-hold:
+    # A skipped job is not a qualification result. Do not allocate a private runner.
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.event.repository.private == false &&
+      github.event.repository.visibility == 'public' &&
+      github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Record qualification hold
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${RUNNER_OS:-}" != Linux || "${RUNNER_ARCH:-}" != X64 ]]; then
+            printf '%s\n' 'HOLD RUNNER_CLASS_UNPROVEN'
+            exit 1
+          fi
+          printf '%s\n' 'HOLD QUALIFICATION_NOT_IMPLEMENTED'
+          exit 1
